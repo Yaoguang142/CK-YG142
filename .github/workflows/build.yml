@@ -13,7 +13,7 @@ jobs:
         with:
           gradle-version: '8.7'
       - run: unzip -o qiedian_android_apk_project.zip -d project
-      - run: echo "dependencies { implementation platform('org.jetbrains.kotlin:kotlin-bom:1.8.22') }" >> project/app/build.gradle
+      - run: sed -i 's/""handled"".equals(value)/value != null \&\& value.contains("handled")/' project/app/src/main/java/com/qiedian/reader/MainActivity.java
       - run: gradle -p project assembleDebug
       - uses: actions/upload-artifact@v4
         with:
